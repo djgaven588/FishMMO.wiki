@@ -39,3 +39,15 @@ These will apply during gameplay, and are handled by the Scene Server to be enfo
 Under your ``Character System`` (this is part of the ``ServerSystems`` prefab for the scene server by default), you can change the ``Out Of Bounds Check Rate`` to be your desired rate (in seconds between checks). This is recommended to be every few seconds for performance, but can be done as quickly as every frame depending on how many boundaries you have.
 
 ![image](https://github.com/djgaven588/FishMMO/assets/26828397/37772902-6c4a-42b5-a1f8-4fbdec787494)
+
+## Making your own Boundary
+If you would like to have a custom boundary that fits your situation best, you can do so very quickly. A note, boundaries are currently limited to AABB checks, so things such as spheres, or rotated boxes are currently not supported.
+
+The only requirements for implementing your own Boundary are:
+- Inherit from the ``IBoundary`` class. This includes a inheritance to MonoBehavior since these are placed in scene.
+- Implement ``GetBoundaryOffset``, this needs to return the center point of your boundary.
+- Implement ``GetBoundarySize``, this needs to return the size (2 * extents) of your boundary.
+
+Both ``SceneBoundary`` and ``TerrainBoundary`` are good starting points for what your implementation should look like.
+
+All scripts that inherit from ``IBoundary`` will be used when rebuilding your ``WorldSceneDetails``, so you do not need to tag or otherwise mark these, they'll be grabbed automatically.
